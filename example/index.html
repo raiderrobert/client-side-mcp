@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plant label · WebMCP</title>
+<style>
+  body { max-width: 28rem; margin: 12vh auto; padding: 0 1rem; background: #faf6e9; color: #204031; font: 1.1rem/1.5 system-ui }
+  h1 { font: italic 3rem Georgia, serif }
+  input { display: block; box-sizing: border-box; width: 100%; margin-top: .4rem; padding: .6rem; font: 1.6rem Georgia, serif; color: inherit; border: 2px solid }
+  output { display: block; margin-top: 2rem; font-size: .95rem }
+</style>
+<main>
+  <h1>Plant label</h1>
+  <p>Type a name or use <code>prefill_label</code>. Nothing is saved.</p>
+  <label>Plant name<input id="plant-label" maxlength="60" placeholder="e.g. Basil"></label>
+  <output>WebMCP is unavailable in this browser.</output>
+</main>
+<script type="module">
+  import { registerTool } from '../dist/index.js'
+  import { labelTool } from './label.js'
+
+  const status = document.querySelector('output')
+  try {
+    const remove = await registerTool(labelTool(document.querySelector('input')))
+    if (remove) status.value = 'WebMCP tool “prefill_label” is registered.'
+  } catch (error) {
+    status.value = 'Could not register prefill_label.'
+    console.error(error)
+  }
+</script>
+</html>
